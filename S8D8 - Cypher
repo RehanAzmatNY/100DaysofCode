@@ -21,3 +21,35 @@ def encrypt(original_text, shift_amount):             #defines the function
 #TODO 3: call the encrypt() function and pass in the user inputs for text and shift
 encrypt(original_text=text, shift_amount=shift)
 
+#DECRYPTION
+
+#TODO-1: Create a function called decrypt() that takes cipher_text and shift_amount as inputs.
+def decrypt(cipher_text, shift_amount):             #defines the function
+    original_text = ""                      #initializes an empty string to store the original text     
+                                
+    for letter in cipher_text:                          #for loop to iterate through each letter in the cipher text
+        shifted_position = (alphabet.index(letter) - shift_amount)       #calculates the new position of the letter after shifting back
+        alphabet_index = alphabet.index(letter)             #finds the index of the letter in the alphabet
+        original_text += alphabet[shifted_position]           #appends the shifted letter to the original text
+
+
+        print("The decoded text is: " + original_text)
+
+#TODO 2: inside the decrypt() function, create a for loop to iterate through each letter in the cipher_text. For each letter, find its index in the alphabet list, subtract the shift_amount from that index, and append the letter at the new index to the original_text string.
+
+
+
+
+
+#TODO 3: call the decrypt() function and pass in the user inputs for text and shift
+
+def caesar(direction, text, shift):                     #defines the function caesar that takes direction, text, and shift as inputs
+    if direction == "encode":                           # if the direction is encode, call the encrypt function
+        encrypt(original_text=text, shift_amount=shift)
+    elif direction == "decode":                        # if the direction is decode, call the decrypt function
+        decrypt(cipher_text=text, shift_amount=shift)
+
+
+caesar(direction=direction, text=text, shift=shift)
+
+
